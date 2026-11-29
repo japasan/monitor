@@ -37,7 +37,7 @@ def home(): return render_template('home.html')
 @app.post('/api/create')
 def create():
  with lock:
-  code=secrets.token_hex(5);key=secrets.token_urlsafe(24);now=time.time();r=dict(key=key,state=defaults(),version=0,updated=now,created=now,log=[],run=None);rooms[code]=r;event(r,'Inicio de sesión')
+  code=secrets.token_hex(5);key=secrets.token_urlsafe(24);now=time.time();r=dict(key=key,state=defaults(),version=0,updated=now,created=now,log=[],run=None,display='monitor');rooms[code]=r;event(r,'Inicio de sesión')
  return jsonify(code=code,key=key)
 @app.get('/monitor/<code>')
 def monitor(code): return render_template('monitor.html',code=code)
@@ -46,7 +46,7 @@ def control(code): return render_template('control.html',code=code)
 @app.get('/api/state/<code>')
 def state(code):
  with lock:
-  r=room(code);return jsonify(state=r['state'],version=r['version'],updated=r['updated'])
+  r=room(code);return jsonify(state=r['state'],version=r['version'],updated=r['updated'],display=r['display'])
 @app.post('/api/state/<code>')
 def update(code):
  with lock:
@@ -54,6 +54,15 @@ def update(code):
   try: s=clean(request.get_json())
   except (ValueError,TypeError,AssertionError): abort(400)
   apply(r,s,'Cambio manual');return jsonify(ok=True,version=r['version'])
+@app.post('/api/display/<code>')
+def display(code):
+ with lock:
+  r=room(code,True)
+  mode=(request.get_json() or {}).get('mode')
+  if mode not in ('monitor','membrana-hialina'): abort(400)
+  r['display']=mode
+  event(r,'Pantalla: '+mode)
+  return jsonify(ok=True,display=mode)
 @app.route('/api/instructor/<code>',methods=['GET','POST'])
 def instructor(code):
  with lock:

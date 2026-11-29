@@ -18,3 +18,7 @@ Enviar cambios tras editar valores o seleccionar un escenario rápido. Los valor
 
 ## V2.0
 Incluye PANI (valor manual, no ciclo automático de manguito), PAI con onda sintética, tono de pulso y alarma acústica (activar sonido en el monitor), perfiles ilustrativos por edad, artefactos RCP/movimiento, fases temporizadas en servidor, biblioteca SQLite compartida, notas y CSV de debriefing, y monitor incrustado. Las fases posteriores pueden sobrescribir cambios manuales; detener el escenario para evitarlo. La biblioteca es compartida entre instructores con sesión válida; no introducir datos reales. Para persistencia en Render, montar un disco y definir SCENARIO_DB=/var/data/scenarios.sqlite3. Sesiones y registro en memoria: exportar antes de reiniciar. Mantener un único worker. Los valores y ondas son docentes y no representan rangos clínicos validados.
+
+
+## V3.0 — RX y Eco
+Pestañas Monitor, RX y Eco en el instructor. RX permite mostrar la imagen aportada de membrana hialina en pantalla completa conservando su proporción. Neumotórax y Eco quedan pendientes de imágenes. Volver a Monitor restaura las ondas y valores actuales. La visualización es independiente de las constantes y de los escenarios; estos continúan mientras se muestra RX. Los sonidos se silencian durante RX. No requiere nuevas variables de entorno.
