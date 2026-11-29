@@ -22,3 +22,10 @@ Incluye PANI (valor manual, no ciclo automático de manguito), PAI con onda sint
 
 ## V3.0 — RX y Eco
 Pestañas Monitor, RX y Eco en el instructor. RX permite mostrar la imagen aportada de membrana hialina en pantalla completa conservando su proporción. Neumotórax y Eco quedan pendientes de imágenes. Volver a Monitor restaura las ondas y valores actuales. La visualización es independiente de las constantes y de los escenarios; estos continúan mientras se muestra RX. Los sonidos se silencian durante RX. No requiere nuevas variables de entorno.
+
+## V4.0
+- Filtros RX/Eco por edad; membrana hialina neonatal; neumotórax pendiente y sin categoría hasta disponer de imagen.
+- Para añadir vídeos MP4 o radiografías, colocar archivos en static/eco o static/rx y añadir una entrada en MEDIA de app.py con id único, label, category (neonate/infant/child/adult), kind (eco/rx) y file relativo a static. Usar material docente anonimizado.
+- Límites inferior/superior de FC, SpO2, EtCO2, FR, PANI y PAI (sistólica, diastólica y media). Los valores iniciales por edad son decisiones de diseño docente, no límites clínicos validados. Seleccionar perfil carga límites en formulario; enviar cambios para aplicarlos.
+- Alarmas visuales rojas intermitentes y acústicas; silenciar alarma conserva tono de pulso y rearma al cambiar el conjunto de alarmas. Botón de sonido alterna audio global local.
+- Sin cambios de configuración Render. Pruebas de sintaxis únicamente; falta prueba funcional con Flask y navegadores.
